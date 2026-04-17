@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrismaX Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Design System exactly matched to portfolio-orpin-zeta-50.vercel.app */
+    :root {
+      --bg-radial-1: radial-gradient(125% 125% at 50% 90%, #000000 40%, #0d1a36 100%);
+      --bg-radial-2: radial-gradient(125% 125% at 50% 10%, #000000 40%, #010133 100%);
+      --amber: #fde047;
+      /* text-amber-300 */
+      --amber-glow: rgba(253, 224, 71, 0.5);
+      --orange: #f97316;
+      --card-bg: linear-gradient(to bottom, #18181b, #000000);
+      --card-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-radial-1);
+      color: #fff;
+      font-family: 'Geist', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .font-mono {
+      font-family: 'Geist Mono', monospace;
+    }
+
+    /* Glass Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 90;
+      padding: 1.25rem 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-container {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #fff;
+      color: #000;
+      border-radius: 0;
+    }
+
+    .nav-link:first-child.active {
+      border-top-left-radius: 0.75rem;
+      border-bottom-left-radius: 0.75rem;
+    }
+
+    .nav-link:last-child.active {
+      border-top-right-radius: 0.75rem;
+      border-bottom-right-radius: 0.75rem;
+    }
+
+    /* Layout Sections */
+    section {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6rem 2rem;
+      position: relative;
+    }
+
+    .bg-type-1 {
+      background: var(--bg-radial-1);
+    }
+
+    .bg-type-2 {
+      background: var(--bg-radial-2);
+    }
+
+    /* Hero */
+    .hero-greeting {
+      display: flex;
+      min-height: 100px;
+      margin-top: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .hero-big-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 1.5vw;
+      align-items: center;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .hero-big-text {
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 500;
+      line-height: 0.9;
+      position: relative;
+    }
+
+    .text-amber {
+      color: var(--amber);
+    }
+
+    .text-silver {
+      color: #E6E8EB;
+    }
+
+    /* Typography Utilities */
+    .silver-gradient-text {
+      background: linear-gradient(to right, #ffffff, #737373, #ffffff);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    /* Achievements Grid */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0a0a;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-placeholder {
+      font-size: 0.8rem;
+      color: #525252;
+      position: absolute;
+    }
+
+    .badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      z-index: 10;
+    }
+
+    .play-btn {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    .play-btn::before {
+      content: '';
+      border-top: 10px solid transparent;
+      border-left: 16px solid #fff;
+      border-bottom: 10px solid transparent;
+      margin-left: 4px;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* 3D Flip Cards Grid & Animations */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .flip-card {
+      perspective: 2000px;
+      width: 100%;
+      height: 320px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--card-bg);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    .flip-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    /* Sun/Orbit Circles matching original source */
+    .pulse-container {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100px;
+      height: 100px;
+    }
+
+    .pulse-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50px;
+      height: 50px;
+      border-radius: 140px;
+      box-shadow: 0 0 50px rgba(255, 165, 0, 0.5);
+      animation: pulseAnim 3s linear infinite;
+      opacity: 0;
+    }
+
+    .pulse-circle:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .pulse-circle:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .pulse-circle:nth-child(4) {
+      animation-delay: 0.9s;
+    }
+
+    .pulse-circle:nth-child(5) {
+      animation-delay: 1.2s;
+    }
+
+    .pulse-circle:nth-child(6) {
+      animation-delay: 1.5s;
+    }
+
+    .flip-card:hover .pulse-circle {
+      animation-duration: 2s;
+    }
+
+    @keyframes pulseAnim {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+      }
+    }
+
+    .front-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.25rem;
+      transition: transform 0.5s;
+    }
+
+    .front-subtitle {
+      font-size: 0.875rem;
+      color: #a1a1aa;
+      transition: transform 0.5s;
+    }
+
+    .flip-card:hover .front-title {
+      transform: translateY(-4px);
+    }
+
+    .flip-card:hover .front-subtitle {
+      transform: translateY(-4px);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .back-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .bullet {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+      color: #d4d4d8;
+    }
+
+    .bullet-icon {
+      color: var(--orange);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Fixed Logo -->
+  <a href="#home" style="position: fixed; top: 1.5rem; left: 2rem; z-index: 60; display: flex; align-items: center;">
+    <img src="logo-prismax-02.png" alt="PrismaX Logo" style="height: 44px; object-fit: contain;">
+  </a>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <a href="#home" class="nav-link active">home</a>
+      <a href="#works" class="nav-link">works</a>
+      <a href="#stats" class="nav-link">stats</a>
+      <a href="#about" class="nav-link">about</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-type-1" id="home">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; width: 100%; max-width: 1100px;">
+
+      <div class="hero-greeting">
+        <div class="dot"></div>
+        <span id="greetings" class="font-mono">Hello gPrisma Everyone</span>
+      </div>
+
+      <div class="hero-big-wrapper">
+        <div class="hero-big-text text-amber">
+          <span>we're</span>
+        </div>
+        <div class="hero-big-text text-silver">
+          <span>PRISMAX</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Milestones Section -->
+  <section class="bg-type-2" id="works">
+    <div class="section-header">
+      <h1 class="silver-gradient-text">Q1 MILESTONES</h1>
+    </div>
+
+    <div class="achievements-grid">
+      <!-- Card 1 -->
+      <a href="https://www.prismax.ai/blog/prismax-product-updates-q1-2026#infrastructure-and-multi-chain-support" target="_blank" class="card" style="text-decoration: none; display: block; color: inherit;">
+        <div class="card-media">
+          <video src="MetaMask Solana Integration.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;"></video>
+          <div class="badge">Infrastructure</div>
+        </div>
+        <div class="card-content">
+          <div class="card-title">MetaMask Solana Integration</div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="https://www.prismax.ai/blog/prismax-product-updates-q1-2026#infrastructure-and-multi-chain-support" target="_blank" class="card" style="text-decoration: none; display: block; color: inherit;">
+        <div class="card-media">
+          <video src="Base Mini App Enhancements.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;"></video>
+          <div class="badge">Performance</div>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Base Mini App Enhancements</div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="https://www.prismax.ai/blog/prismax-product-updates-q1-2026#teleoperation-experience-improvements" target="_blank" class="card" style="text-decoration: none; display: block; color: inherit;">
+        <div class="card-media">
+          <video src="Queue & Session Reliability Fixes.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;"></video>
+          <div class="badge">Teleoperation</div>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Queue & Session Reliability Fixes</div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="https://www.prismax.ai/blog/prismax-product-updates-q1-2026#teleoperation-experience-improvements" target="_blank" class="card" style="text-decoration: none; display: block; color: inherit;">
+        <div class="card-media">
+          <video src="Points Calculation Accuracy.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;"></video>
+          <div class="badge">Attribution</div>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Points Calculation Accuracy</div>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="https://www.prismax.ai/blog/prismax-product-updates-q1-2026#robot-control-center-update" target="_blank" class="card" style="text-decoration: none; display: block; color: inherit;">
+        <div class="card-media">
+          <video src="New Training & Arena Arms.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;"></video>
+          <div class="badge">Operations</div>
+        </div>
+        <div class="card-content">
+          <div class="card-title">New Training & Arena Arms</div>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="https://www.prismax.ai/blog/prismax-product-updates-q1-2026#account--identity-updates" target="_blank" class="card" style="text-decoration: none; display: block; color: inherit;">
+        <div class="card-media">
+          <video src="X, Discord & Telegram Linking.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;"></video>
+          <div class="badge">Identity</div>
+        </div>
+        <div class="card-content">
+          <div class="card-title">X, Discord & Telegram Linking</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Stats Section (3D Flip Cards) -->
+  <section class="bg-type-1" id="stats">
+    <div class="section-header">
+      <h1 class="silver-gradient-text">OTHER MILESTONES</h1>
+    </div>
+
+    <div class="stats-grid">
+
+      <!-- Stat 1 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <!-- Pulsing Animation (Sun Orbit) -->
+            <div class="pulse-container">
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+            </div>
+            <div style="z-index: 10;">
+              <div class="front-title">Seed Funding</div>
+              <div class="front-subtitle">$11 Million Raised</div>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-title">Capital Raised</div>
+            <div class="back-number">$11M</div>
+            <div class="bullets">
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">PrismaX
+                  successfully raised $11 Million in their recent Seed Round.</span></div>
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Backed by top-tier
+                  Web3 and Robotics investors.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="pulse-container">
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+            </div>
+            <div style="z-index: 10;">
+              <div class="front-title">NVIDIA Program</div>
+              <div class="front-subtitle">Inception Ecosystem</div>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-title">Ecosystem Partner</div>
+            <div class="back-number" style="font-size:2rem;">NVIDIA</div>
+            <div class="bullets">
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">PrismaX is proud
+                  to be part of the NVIDIA Inception Program.</span></div>
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Leveraging
+                  cutting-edge AI hardware and ecosystem support.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 3 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="pulse-container">
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+            </div>
+            <div style="z-index: 10;">
+              <div class="front-title">ETHDenver Event</div>
+              <div class="front-subtitle">Robocon Host</div>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-title">Event Operations</div>
+            <div class="back-number" style="font-size:1.8rem;">Robocon</div>
+            <div class="bullets">
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">PrismaX officially
+                  hosted the highly successful Robocon event at ETHDenver.</span></div>
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Showcased live
+                  web3 robotics teleoperation to the public.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 4 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="pulse-container">
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+            </div>
+            <div style="z-index: 10;">
+              <div class="front-title">Global Community</div>
+              <div class="front-subtitle">Discord Members</div>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-title">Network Size</div>
+            <div class="back-number">50K+</div>
+            <div class="bullets">
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Achieved a massive
+                  50,000+ Discord members community.</span></div>
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">A highly engaged
+                  network of operators and robotics enthusiasts.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 5 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="pulse-container">
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+            </div>
+            <div style="z-index: 10;">
+              <div class="front-title">Platform Experience</div>
+              <div class="front-subtitle">Flawless Teleoperation</div>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-title">User Experience</div>
+            <div class="back-number" style="font-size:1.8rem;">Flawless</div>
+            <div class="bullets">
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Consistently
+                  delivering a flawless teleoperating experience.</span></div>
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Real-time, low
+                  latency control connecting the physical and digital.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat 6 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="pulse-container">
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+              <div class="pulse-circle"></div>
+            </div>
+            <div style="z-index: 10;">
+              <div class="front-title">Core Contributors</div>
+              <div class="front-subtitle">Well-Experienced Team</div>
+            </div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-title">Our Leadership</div>
+            <div class="back-number" style="font-size:2rem;">Expert</div>
+            <div class="bullets">
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Built by a
+                  profoundly well-experienced team of veterans.</span></div>
+              <div class="bullet" style="align-items: flex-start;"><span class="bullet-icon"
+                  style="margin-top:-2px;">→</span> <span style="line-height:1.4; font-size:0.95rem;">Combining deep
+                  expertise in both Robotics and Web3 tech.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Clean Footer Block Match -->
+  <section class="bg-type-2" style="min-height: 20vh; padding: 2rem; display: flex; flex-direction: column; justify-content: center;" id="about">
+    <div style="text-align: center; color: #a1a1aa; font-family: 'Geist Mono', monospace;">
+      <p>© 2026 PrismaX Built for the decentralized robotics era</p>
+    </div>
+    
+    <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem;">
+      <a href="https://x.com/prismaxAi" target="_blank" style="color: #a1a1aa; transition: color 0.3s; text-decoration: none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#a1a1aa'">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 3.59H5.051z"/>
+        </svg>
+      </a>
+      <a href="https://discord.gg/prismaxai" target="_blank" style="color: #a1a1aa; transition: color 0.3s; text-decoration: none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#a1a1aa'">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+        </svg>
+      </a>
+      <a href="https://linktr.ee/PrismaX_AI" target="_blank" style="color: #a1a1aa; transition: color 0.3s; text-decoration: none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#a1a1aa'">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div style="text-align: center; color: #525252; font-family: 'Geist Mono', monospace; font-size: 0.85rem; margin-top: 2rem; letter-spacing: 0.05em;">
+      <p>Made by Ayush</p>
+    </div>
+  </section>
+
+  <script>
+    // Translated greetings cycling natively
+    const greetings = [
+      "Hello gPrisma Everyone",
+      "नमस्ते gPrisma India",
+      "привет gPrisma Russia",
+      "مرحبا gPrisma Arab",
+      "こんにちは gPrisma Japan",
+      "안녕하세요 gPrisma South Korea",
+      "你好 gPrisma China",
+      "Bonjour gPrisma France",
+      "Hola gPrisma Spain",
+      "Ciao gPrisma Italy",
+      "Olá gPrisma Brazil",
+      "Hallo gPrisma Germany",
+      "Merhaba gPrisma Turkey",
+      "สวัสดี gPrisma Thailand",
+      "Xin chào gPrisma Vietnam",
+      "Γεια σας gPrisma Greece",
+      "שלום gPrisma Palestine",
+      "வணக்கம் gPrisma Tamil Nadu",
+      "నమస్కారం gPrisma Telugu",
+      "নমস্কার gPrisma Bangladesh",
+      "નમસ્તે gPrisma Gujarat",
+      "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ gPrisma Punjab",
+      "ನಮಸ್ಕಾರ gPrisma Karnataka",
+      "നമസ്കാരം gPrisma Kerala",
+      "Habari gPrisma Kenya",
+      "Sannu gPrisma Nigeria",
+      "Привіт gPrisma Ukraine",
+      "أهلاً gPrisma Egypt",
+      "سلام gPrisma Iran",
+      "నమస్కారం gPrisma Sri Lanka",
+      "السلام علیکم gPrisma Pakistan"
+    ];
+    let wordIdx = 0;
+    const greetingEl = document.getElementById('greetings');
+
+    setInterval(() => {
+      wordIdx = (wordIdx + 1) % greetings.length;
+      greetingEl.style.opacity = '0';
+      setTimeout(() => {
+        greetingEl.innerText = greetings[wordIdx];
+        greetingEl.style.opacity = '1';
+      }, 300);
+    }, 2500);
+
+    greetingEl.style.transition = 'opacity 0.3s ease';
+
+    // Highlight navbar links gently on click
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
